@@ -271,13 +271,6 @@ export const DIRECTIVES: readonly DirectiveDefinition[] = [
         template: ':::{vector-sizing-calculator}\n:::',
         description: 'Embed an interactive calculator that estimates disk and off-heap memory for dense_vector fields.'
     },
-    {
-        name: 'storybook',
-        hasArgument: false,
-        parameters: ['id', 'height', 'title'],
-        template: ':::{storybook}\n:id: kibana:shared_ux:story-id\n:height: 300\n:title: Story title\n:::',
-        description: 'Embed a Storybook story from a Kibana docs_registry.json.'
-    },
 ];
 
 export const PARAMETER_VALUES: { [key: string]: string[] } = {
