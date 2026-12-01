@@ -533,7 +533,7 @@ export class FrontmatterCompletionProvider implements vscode.CompletionItemProvi
 
         // Handle special field types
         if (fieldName === 'layout') {
-            const layouts = ['landing-page', 'not-found', 'archive'];
+            const layouts = ['landing-page', 'not-found', 'archive', 'hub'];
             for (const layout of layouts) {
                 const item = new vscode.CompletionItem(layout, vscode.CompletionItemKind.Value);
                 item.insertText = `"${layout}"`;
