@@ -26,8 +26,8 @@ import * as vscode from 'vscode';
 
 // Lifecycle states for validation
 export const LIFECYCLE_STATES = [
-    'ga', 'preview', 'beta', 'deprecated', 'removed',
-    'unavailable', 'planned', 'development', 'discontinued'
+    'ga', 'preview', 'experimental', 'beta', 'deprecated', 'removed',
+    'unavailable'
 ] as const;
 
 // Single lifecycle entry pattern (supports all version specifier formats):
@@ -35,10 +35,10 @@ export const LIFECYCLE_STATES = [
 // - Range: x.x-y.y, x.x.x-y.y.y
 // - Exact: =x.x, =x.x.x
 // - All: all
-export const SINGLE_ENTRY_PATTERN = /^(preview|beta|ga|deprecated|removed|unavailable|planned|development|discontinued)(\s+(all|=[0-9]+(\.[0-9]+)*|[0-9]+(\.[0-9]+)*-[0-9]+(\.[0-9]+)*|[0-9]+(\.[0-9]+)*\+?))?$/;
+export const SINGLE_ENTRY_PATTERN = /^(preview|experimental|beta|ga|deprecated|removed|unavailable)(\s+(all|=[0-9]+(\.[0-9]+)*|[0-9]+(\.[0-9]+)*-[0-9]+(\.[0-9]+)*|[0-9]+(\.[0-9]+)*\+?))?$/;
 
 // Pattern to detect implicit version (x.x without + or =) for hint
-export const IMPLICIT_VERSION_PATTERN = /^(preview|beta|ga|deprecated|removed|unavailable|planned|development|discontinued)\s+[0-9]+(\.[0-9]+)*$/;
+export const IMPLICIT_VERSION_PATTERN = /^(preview|experimental|beta|ga|deprecated|removed|unavailable)\s+[0-9]+(\.[0-9]+)*$/;
 
 export interface ParsedVersionEntry {
     originalEntry: string;
