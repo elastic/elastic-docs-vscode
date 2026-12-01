@@ -417,7 +417,7 @@ export class FrontmatterValidationProvider {
             case 'product':
                 // For product objects, validate against individual product keys from schema
                 validNestedKeys = this.schema.metadata.knownKeys.keys.filter(key => 
-                    !['stack', 'deployment', 'serverless', 'product'].includes(key)
+                    !['cloud', 'stack', 'deployment', 'serverless', 'product'].includes(key)
                 );
                 break;
             default:

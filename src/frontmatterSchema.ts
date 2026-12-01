@@ -55,6 +55,10 @@ export const frontmatterSchema = {
       "type": "object",
       "description": "Root object containing all applicability information",
       "properties": {
+        "cloud": {
+          "$ref": "#/definitions/appliesCollection",
+          "description": "Elastic Cloud platform layer applicability, such as organizations and billing"
+        },
         "stack": {
           "$ref": "#/definitions/appliesCollection",
           "description": "Elastic Stack applicability across all components"
@@ -306,7 +310,7 @@ export const frontmatterSchema = {
     "knownKeys": {
       "description": "Complete list of valid keys recognized by the parser",
       "keys": [
-        "stack", "deployment", "serverless", "product",
+        "cloud", "stack", "deployment", "serverless", "product",
         "ece", "eck", "ech", "ess", "self",
         "elasticsearch", "observability", "security",
         "ecctl", "curator",

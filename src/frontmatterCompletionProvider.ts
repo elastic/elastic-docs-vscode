@@ -451,7 +451,7 @@ export class FrontmatterCompletionProvider implements vscode.CompletionItemProvi
             if (path.length === 1) {
                 // Direct children of applies_to
                 // const knownKeys = this.schema.metadata.knownKeys.keys;
-                const topLevelKeys = ['stack', 'deployment', 'serverless', 'product'];
+                const topLevelKeys = ['cloud', 'stack', 'deployment', 'serverless', 'product'];
                 
                 for (const key of topLevelKeys) {
                     const item = new vscode.CompletionItem(key, vscode.CompletionItemKind.Field);
@@ -488,7 +488,7 @@ export class FrontmatterCompletionProvider implements vscode.CompletionItemProvi
                 } else if (parentKey === 'product') {
                     // Individual product keys
                     const knownKeys = this.schema.metadata.knownKeys.keys.filter(key => 
-                        !['stack', 'deployment', 'serverless', 'product'].includes(key)
+                        !['cloud', 'stack', 'deployment', 'serverless', 'product'].includes(key)
                     );
                     for (const key of knownKeys) {
                         const item = new vscode.CompletionItem(key, vscode.CompletionItemKind.Field);
@@ -763,6 +763,7 @@ export class FrontmatterCompletionProvider implements vscode.CompletionItemProvi
 
     private getAppliesKeyDescription(key: string): string {
         const descriptions: { [key: string]: string } = {
+            'cloud': 'Elastic Cloud platform layer applicability, such as organizations and billing',
             'stack': 'Elastic Stack applicability',
             'deployment': 'Deployment model applicability',
             'serverless': 'Serverless project applicability',

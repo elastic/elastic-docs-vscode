@@ -29,7 +29,7 @@ export const KEYBOARD_SHORTCUTS = [
 ];
 
 export const APPLIES_TO_KEYS = [
-    'stack', 'deployment', 'serverless', 'product',
+    'cloud', 'stack', 'deployment', 'serverless', 'product',
     'ece', 'eck', 'ech', 'ess', 'self',
     'elasticsearch', 'observability', 'security',
     'ecctl', 'curator',
