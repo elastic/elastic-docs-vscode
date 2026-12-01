@@ -211,12 +211,12 @@ export const frontmatterSchema = {
       "oneOf": [
         {
           "type": "string",
-          "enum": ["ga", "preview", "experimental", "beta", "deprecated", "removed", "unavailable", "planned", "development", "discontinued"],
+          "enum": ["ga", "preview", "experimental", "beta", "deprecated", "removed", "unavailable"],
           "description": "Simple lifecycle state without version"
         },
         {
           "type": "string",
-          "pattern": "^(preview|experimental|beta|ga|deprecated|removed|unavailable|planned|development|discontinued)(\\s+(all|=[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*-[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*\\+?))?(,\\s*(preview|experimental|beta|ga|deprecated|removed|unavailable|planned|development|discontinued)(\\s+(all|=[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*-[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*\\+?))?)*$",
+          "pattern": "^(preview|experimental|beta|ga|deprecated|removed|unavailable)(\\s+(all|=[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*-[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*\\+?))?(,\\s*(preview|experimental|beta|ga|deprecated|removed|unavailable)(\\s+(all|=[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*-[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*\\+?))?)*$",
           "description": "Lifecycle state with optional version specifier (all, =x.x, x.x-y.y, x.x, x.x+), supports multiple comma-separated entries"
         }
       ],
@@ -305,21 +305,6 @@ export const frontmatterSchema = {
           "key": "unavailable",
           "alias": "unavailable",
           "description": "Unavailable - feature doesn't exist in this context"
-        },
-        {
-          "key": "planned",
-          "alias": "planned",
-          "description": "Planned - feature is coming in future (deprecated)"
-        },
-        {
-          "key": "development",
-          "alias": "development",
-          "description": "Development version (deprecated)"
-        },
-        {
-          "key": "discontinued",
-          "alias": "discontinued",
-          "description": "Discontinued - feature is no longer supported (deprecated)"
         }
       ]
     },
