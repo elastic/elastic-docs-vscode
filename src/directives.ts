@@ -173,6 +173,104 @@ export const DIRECTIVES: readonly DirectiveDefinition[] = [
         template: ':::{agent-skill}\n:url: https://github.com/elastic/agent-skills@elasticsearch-esql\nA skill is available to help AI agents with this topic.\n:::',
         description: 'Render a standardized callout that links to an Elastic AI agent skill.'
     },
+    {
+        name: 'changelog',
+        hasArgument: false,
+        parameters: ['type', 'subsections', 'link-visibility', 'description-visibility', 'dropdowns', 'highlights', 'release-dates', 'config', 'cdn', 'version', 'since_version'],
+        template: ':::{changelog} elasticsearch\n:::',
+        description: 'Render release notes from changelog bundles. The argument is an optional product name or bundle path.'
+    },
+    {
+        name: 'table',
+        hasArgument: false,
+        parameters: ['widths', 'matrix', 'filterable'],
+        template: ':::{table}\n:widths: auto\n\n| Column 1 | Column 2 |\n|----------|----------|\n| Cell 1   | Cell 2   |\n:::',
+        description: 'Wrap a pipe table to control column widths, highlight rows and columns, or add search and filters.'
+    },
+    {
+        name: 'settings',
+        hasArgument: true,
+        parameters: ['deployment'],
+        template: '::::{settings} /path/to/settings.yml\n::::',
+        description: 'Render a settings reference from a YAML source file.'
+    },
+    {
+        name: 'page-card',
+        hasArgument: true,
+        parameters: [],
+        template: ':::{page-card} [Page title](page.md)\nOptional description.\n:::',
+        description: 'Full-width clickable navigation row that links to another page.'
+    },
+    {
+        name: 'card-group',
+        hasArgument: false,
+        parameters: ['title', 'intro', 'id', 'variant'],
+        template: '::::{card-group}\n:title: Section title\n:id: section-id\n\n:::{link-card}\ntitle: Card title\nlink: /path/to/page.md\ndescription: Short description.\n:::\n::::',
+        description: 'Section heading and card grid that wraps one or more link-card directives.'
+    },
+    {
+        name: 'link-card',
+        hasArgument: false,
+        parameters: [],
+        template: ':::{link-card}\ntitle: Card title\nlink: /path/to/page.md\ndescription: Short description.\nlinks:\n  - label: Link label\n    url: /path/to/page.md\n:::',
+        description: 'Card with a title, a description, and a list of links. The body is YAML.'
+    },
+    {
+        name: 'explore',
+        hasArgument: false,
+        parameters: ['title', 'intro', 'id', 'mode', 'level'],
+        template: ':::::{explore}\n:id: explore\n:title: Explore the docs\n\n::::{card-group}\n:title: Group title\n:id: group-id\n\n:::{link-card}\ntitle: Card title\nlinks:\n  - label: Link label\n    url: /path/to/page.md\n:::\n::::\n:::::',
+        description: 'Browse section of a hub page. Each nested card-group becomes a collapsible accordion.'
+    },
+    {
+        name: 'hero',
+        hasArgument: false,
+        parameters: ['title', 'description', 'icon', 'primary-action', 'secondary-action', 'tertiary-action'],
+        template: ':::{hero}\n:icon: elasticsearch\n:title: Product documentation hub\n:description: One-line summary of the product.\n:::',
+        description: 'Full-bleed identity band with a product icon, title, description, and up to three actions.'
+    },
+    {
+        name: 'get-started',
+        hasArgument: false,
+        parameters: [],
+        template: ':::{get-started}\ntitle: Get started in 3 steps\nintro: One-line lead.\nsteps:\n  - title: First step\n    description: What to do.\n    link: /path/to/page.md\n    link-label: Start here\n:::',
+        description: 'Numbered onboarding section for a hub page. The body is YAML.'
+    },
+    {
+        name: 'whats-new',
+        hasArgument: false,
+        parameters: ['product'],
+        template: ':::{whats-new}\n:product: product-key\n:::',
+        description: 'Recency panel for a hub page. Content comes from hub-whats-new.yml or an inline YAML body.'
+    },
+    {
+        name: 'on-this-page',
+        hasArgument: false,
+        parameters: [],
+        template: ':::{on-this-page}\n:::',
+        description: 'Row of links to the sections of a hub page. Place it under the hero.'
+    },
+    {
+        name: 'related-learning',
+        hasArgument: true,
+        parameters: ['heading'],
+        template: ':::{related-learning} catalog-id\n:::',
+        description: 'Add a Related learning section that links to named destinations in the global catalog.'
+    },
+    {
+        name: 'list-sub-pages',
+        hasArgument: false,
+        parameters: [],
+        template: ':::{list-sub-pages}\n:::',
+        description: 'List the child pages of the current section.'
+    },
+    {
+        name: 'vector-sizing-calculator',
+        hasArgument: false,
+        parameters: [],
+        template: ':::{vector-sizing-calculator}\n:::',
+        description: 'Embed an interactive calculator that estimates disk and off-heap memory for dense_vector fields.'
+    },
 ];
 
 export const PARAMETER_VALUES: { [key: string]: string[] } = {
@@ -186,5 +284,19 @@ export const PARAMETER_VALUES: { [key: string]: string[] } = {
     'caption': ['Table caption'],
     'type': ['primary', 'secondary'],
     'align': ['left', 'center', 'right'],
-    'url': ['https://github.com/elastic/agent-skills@elasticsearch-esql']
+    'url': ['https://github.com/elastic/agent-skills@elasticsearch-esql'],
+    'mode': ['collapsed', 'first', 'expanded'],
+    'level': ['2', '3'],
+    'variant': ['solutions'],
+    'widths': ['auto', 'description', '4-8', '4-4-4', '3-3-3-3'],
+    'link-visibility': ['auto', 'keep-links', 'hide-links'],
+    'description-visibility': ['auto', 'keep-descriptions', 'keep-highlight-descriptions', 'hide-descriptions'],
+    'deployment': ['ech', 'ece', 'eck', 'self'],
+    'icon': ['elasticsearch', 'kibana', 'logstash', 'observability', 'security', 'beats', 'elastic-agent', 'elastic-stack', 'cloud-enterprise', 'ess', 'vectordb']
+};
+
+// Values for an option that differ by directive. Keys are '<directive>.<option>'.
+// These take precedence over PARAMETER_VALUES, which is keyed by option name only.
+export const DIRECTIVE_PARAMETER_VALUES: { [key: string]: string[] } = {
+    'changelog.type': ['all', 'breaking-change', 'deprecation', 'known-issue']
 };

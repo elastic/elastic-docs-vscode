@@ -39,6 +39,10 @@ export const frontmatterSchema = {
       "type": "string",
       "description": "Custom title for navigation features: appears in left nav (table of contents), breadcrumbs, and previous/next links. If not set, uses the first heading (H1)."
     },
+    "meta_title": {
+      "type": "string",
+      "description": "Page title for browser tabs and search results when it needs different wording than the heading. Do not include the site name, because the builder appends it."
+    },
     "sub": {
       "type": "object",
       "description": "Substitution variables for the page. These can be referenced in the content using {{variable_name}} syntax.",
@@ -46,9 +50,20 @@ export const frontmatterSchema = {
         "type": "string"
       }
     },
+    "cta": {
+      "type": "object",
+      "description": "Selects a call-to-action card for the right-hand sidebar. Templates are defined in the cta map of docset.yml.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Name of a CTA template declared in docset.yml"
+        }
+      },
+      "additionalProperties": false
+    },
     "layout": {
       "type": "string",
-      "enum": ["landing-page", "not-found", "archive"],
+      "enum": ["landing-page", "not-found", "archive", "hub"],
       "description": "Page layout template to use for rendering. Affects the visual presentation and structure of the page."
     },
     "applies_to": {
@@ -196,12 +211,12 @@ export const frontmatterSchema = {
       "oneOf": [
         {
           "type": "string",
-          "enum": ["ga", "preview", "beta", "deprecated", "removed", "unavailable", "planned", "development", "discontinued"],
+          "enum": ["ga", "preview", "experimental", "beta", "deprecated", "removed", "unavailable"],
           "description": "Simple lifecycle state without version"
         },
         {
           "type": "string",
-          "pattern": "^(preview|beta|ga|deprecated|removed|unavailable|planned|development|discontinued)(\\s+(all|=[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*-[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*\\+?))?(,\\s*(preview|beta|ga|deprecated|removed|unavailable|planned|development|discontinued)(\\s+(all|=[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*-[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*\\+?))?)*$",
+          "pattern": "^(preview|experimental|beta|ga|deprecated|removed|unavailable)(\\s+(all|=[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*-[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*\\+?))?(,\\s*(preview|experimental|beta|ga|deprecated|removed|unavailable)(\\s+(all|=[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*-[0-9]+(\\.[0-9]+)*|[0-9]+(\\.[0-9]+)*\\+?))?)*$",
           "description": "Lifecycle state with optional version specifier (all, =x.x, x.x-y.y, x.x, x.x+), supports multiple comma-separated entries"
         }
       ],
@@ -262,6 +277,11 @@ export const frontmatterSchema = {
           "description": "Technical preview - feature is available but not production ready"
         },
         {
+          "key": "experimental",
+          "alias": "experimental",
+          "description": "Experimental - feature is in rapid iteration and less mature than technical preview"
+        },
+        {
           "key": "beta",
           "alias": "beta",
           "description": "Beta release - feature is stable but may have bugs"
@@ -285,21 +305,6 @@ export const frontmatterSchema = {
           "key": "unavailable",
           "alias": "unavailable",
           "description": "Unavailable - feature doesn't exist in this context"
-        },
-        {
-          "key": "planned",
-          "alias": "planned",
-          "description": "Planned - feature is coming in future (deprecated)"
-        },
-        {
-          "key": "development",
-          "alias": "development",
-          "description": "Development version (deprecated)"
-        },
-        {
-          "key": "discontinued",
-          "alias": "discontinued",
-          "description": "Discontinued - feature is no longer supported (deprecated)"
         }
       ]
     },
