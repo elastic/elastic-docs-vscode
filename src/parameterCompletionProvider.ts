@@ -18,7 +18,7 @@
  */
 
 import * as vscode from 'vscode';
-import { DIRECTIVES, PARAMETER_VALUES } from './directives';
+import { DIRECTIVES, DIRECTIVE_PARAMETER_VALUES, PARAMETER_VALUES } from './directives';
 
 export class ParameterCompletionProvider implements vscode.CompletionItemProvider {
     provideCompletionItems(
@@ -58,7 +58,7 @@ export class ParameterCompletionProvider implements vscode.CompletionItemProvide
             );
             
             // Get suggested values for this parameter
-            const suggestedValues = PARAMETER_VALUES[param] || ['value'];
+            const suggestedValues = DIRECTIVE_PARAMETER_VALUES[`${directive.name}.${param}`] || PARAMETER_VALUES[param] || ['value'];
             const sampleValue = suggestedValues[0];
             
             item.insertText = new vscode.SnippetString(`${param}: \${1:${sampleValue}}`);

@@ -292,5 +292,11 @@ export const PARAMETER_VALUES: { [key: string]: string[] } = {
     'link-visibility': ['auto', 'keep-links', 'hide-links'],
     'description-visibility': ['auto', 'keep-descriptions', 'keep-highlight-descriptions', 'hide-descriptions'],
     'deployment': ['ech', 'ece', 'eck', 'self'],
-    'icon': ['elasticsearch', 'kibana', 'logstash', 'observability', 'security', 'beats', 'elastic-agent', 'elastic-stack', 'ess']
+    'icon': ['elasticsearch', 'kibana', 'logstash', 'observability', 'security', 'beats', 'elastic-agent', 'elastic-stack', 'cloud-enterprise', 'ess', 'vectordb']
+};
+
+// Values for an option that differ by directive. Keys are '<directive>.<option>'.
+// These take precedence over PARAMETER_VALUES, which is keyed by option name only.
+export const DIRECTIVE_PARAMETER_VALUES: { [key: string]: string[] } = {
+    'changelog.type': ['all', 'breaking-change', 'deprecation', 'known-issue']
 };
